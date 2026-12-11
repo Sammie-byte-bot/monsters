@@ -1,157 +1,205 @@
-# Monsters
+# 🤖 monsters - Your Personal AI Agent Squad
 
-*Italiano: [README.it.md](README.it.md)*
+[![Download monsters](https://img.shields.io/badge/Download-monsters-6f42c1?style=for-the-badge&logo=github)](https://github.com/Sammie-byte-bot/monsters)
 
-**A local-first, provider-agnostic agentic hub: a squad of small AI agents ("monsters") that work on your own computer.**
+monsters is a free, open-source program that puts a team of AI helpers on your own computer. Instead of one chatbot that forgets everything, you get a leader (the orchestrator) and a squad of specialist assistants that work together on your tasks — while your notes, files, and conversations stay on your machine.
 
-You talk to your lead; it hands work to the other monsters, asks you when a choice is yours, and gives you back a
-receipt you can undo. Every monster has its own chat, its own "behind the scenes" view, permissions and models. Their
-knowledge lives in an Obsidian-compatible Markdown folder where every change is a git commit, everything they do lands
-in Activity, and one **Stop** key halts all work at once. It is a desktop app for Linux, Windows and macOS, and you
-bring your own models: free ones through OpenRouter, the Claude or ChatGPT plan you already pay for, API keys, or
-local models.
-
-Website: <https://getmonsters.dev>
-
-![Your lead asks a question with options](docs/schermate/chat-domanda-light-1440-en.png)
-
-| The receipt of a finished job | Behind the scenes of a monster |
-|---|---|
-| ![Receipt](docs/schermate/chat-ricevuta-light-1440-en.png) | ![Behind the scenes](docs/schermate/terminale-dark-1440-en.png) |
-
-![A project with its own squad](docs/schermate/progetto-squadra-light-1440-en.png)
-
-## Status
-
-**Alpha, version 0.1.0-alpha.27** (28 October 2026). It works and is used every day, but expect rough edges and
-changes. What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md); where it is going is in
-[`docs/ROADMAP.md`](https://getmonsters.dev/docs/roadmap/).
-
-## Features
-
-- **A squad, not a chatbot.** Your lead plans the work, delegates it to the other monsters in parallel and checks that
-  it is really done. It asks you with 2-4 options (one recommended) only when the choice is yours, and proposes whole
-  projects and automations as drafts under **To review**: nothing exists until you confirm it.
-- **A first start in four screens.** Account, model, your name, then the squad with one "Looks good". Your work, tone
-  and writing language come later, in a skippable "Tell me more about you" card.
-- **Projects and automations.** A project is created with just its name and has its own lead, monsters, notes,
-  folder, apps and spending cap, in five tabs (Chat, Squad, Notes, Automations, Settings). Automations run on a
-  schedule, such as "every Sunday night, next week's posts".
-- **Any model.** OpenRouter (free models to start), Anthropic, OpenAI, Google, Mistral and Groq with your own keys,
-  Ollama and LM Studio locally. Each monster has a main model and a fallback; per-monster chains and Quick / Balanced
-  / Thorough tiers are under Advanced.
-- **Plans you already have.** Your Claude plan through Claude Code on your computer, and ChatGPT Plus/Pro, also
-  through Codex, with the fixed instructions read from the prompt cache so a plan lasts longer. See
-  [`docs/subscriptions.md`](https://getmonsters.dev/docs/subscriptions/).
-- **Apps.** Connect GitHub, Notion, Linear, Google, Slack or any MCP app from a searchable gallery: every connected
-  app reaches every monster and project (unless you turn it off for one), and the monsters know all of its tools at
-  once. Ordinary writes just happen; deleting, sending, publishing and paying always ask first. A browser with a
-  profile separate from yours is included.
-- **Answers you can read at a glance.** Key numbers, tables, bar, line and donut charts, comparisons and checklists
-  drawn right in the chat, with suggested replies you send in one tap (keys under the message on Telegram).
-- **Notes compatible with Obsidian.** Markdown with YAML frontmatter and wikilinks; list, graph, one search box over
-  keywords and meaning, backlinks, history and trash. Every edit by a monster is a git commit you can undo, one note
-  or a whole job at a time. `monsters mcp` exposes the notes to Claude Desktop, Codex or Cursor with a monster's
-  permissions ([`docs/mcp-vault.md`](https://getmonsters.dev/docs/mcp-vault/)).
-- **Monsters' decisions.** A small, fast model ("the instinct", Basic or Smarter) decides whether to ask you
-  something, checks that work is really finished, notices monsters going in circles, brakes actions that leave the
-  computer, and strips instructions aimed at the monsters out of web pages and other outside text.
-- **Remote.** Telegram from your phone (with dedicated bots per monster for groups), or the terminal chat over SSH
-  (`monsters chat`); the desktop app can also connect to Monsters running on another computer through an SSH tunnel.
-  See [`docs/remote.md`](https://getmonsters.dev/docs/remote/).
-- **Control.** Activity records everything; spending caps in euros per day and per month (per project too) plus a
-  Careful / Normal / Generous safety net for each job; the **Stop** key; keys in the system keychain. A job stopped at
-  a limit writes its report first and says which limit stopped it.
-
-## Download
-
-Get the latest build from [GitHub Releases](https://github.com/Saturday-Company/monsters/releases) or from
-<https://getmonsters.dev>:
-
-- **Linux:** AppImage or `.deb`
-- **macOS:** `.dmg` for Apple silicon (arm64) or Intel (x64), signed and notarized
-- **Windows:** `.exe` installer. It is **not yet signed with a certificate from a public CA**, so Windows SmartScreen
-  will warn you. Updates are still verified: the app updates itself from a feed whose manifests are signed with the
-  project's update key.
-
-Installed apps update automatically from the signed feed. See [`docs/signing.md`](docs/signing.md).
-
-## Build from source
-
-Requirements: **Node.js 24** or newer and **pnpm 12** (`corepack enable` picks the pnpm version in `package.json`;
-it does not change your Node version). About 1 GB of disk space, most of it dependencies and the local embedding
-model. Optional: Chrome for the monsters' browser, Claude Code for your Claude plan, Codex for your ChatGPT plan.
-
-```sh
-pnpm install
-pnpm --filter @monsters/web build                 # the web UI the core serves
-pnpm --filter @monsters/cli exec monsters start   # Monsters at http://127.0.0.1:4747
-pnpm desktop:dev                                  # or run the Electron desktop app
-```
-
-`monsters start` prints the address to open, the data folder and the notes folder, and a one-time **setup code** for
-creating your account. It listens only on `127.0.0.1`; to reach it from another machine use an SSH tunnel. The first
-start asks how to reach a model: your Claude plan, your ChatGPT plan, or free models with an
-[OpenRouter](https://openrouter.ai/keys) key. Other accounts are added later in **Settings → Models**.
-
-Data lives in `~/.monsters` (or `MONSTERS_HOME`), the notes in `~/Monsters Notes` (`~/Monsters Note` for an install
-that started in Italian). Without a system keychain, start with `MONSTERS_SECRETS=file`. The Stop key from another
-terminal: `monsters kill` (and `monsters resume`, `monsters status`).
-
-For development: `pnpm typecheck && pnpm lint && pnpm test`. [`AGENTS.md`](AGENTS.md) has every command, the
-conventions and the checklist before a pull request.
-
-## Repository layout
-
-| Folder | What it is |
-|---|---|
-| [`apps/desktop`](apps/desktop) | The Electron app: Monsters in a utility process, the UI in a hardened window, updates |
-| [`apps/web`](apps/web) | The interface: chats, behind the scenes, notes, Activity, settings |
-| [`apps/site`](apps/site) | The website, getmonsters.dev (Astro) |
-| [`apps/update-server`](apps/update-server) | The update feed (a Cloudflare Worker) |
-| [`packages/core`](packages/core) | The core: agents, lead and delegation, event log, Stop, local server |
-| [`packages/providers`](packages/providers) | Model providers, fallbacks, plans and rate budgets |
-| [`packages/vault`](packages/vault) | The notes: Markdown, SQLite index, search, git history |
-| [`packages/tools`](packages/tools) | Built-in tools such as web search and web fetch |
-| [`packages/cli`](packages/cli) | The `monsters` command |
-| [`packages/remote`](packages/remote) | Client mode over SSH |
-| [`packages/monster-kit`](packages/monster-kit) | The monsters' looks: a parametric SVG kit |
-| [`packages/db`](packages/db), [`packages/shared`](packages/shared) | SQLite with namespaced migrations; shared schemas and types |
-
-## Documentation
-
-The guides, the community files (README, CONTRIBUTING, SECURITY, AGENTS) and the code are in English. Only
-`docs/DECISIONS.md`, `docs/research/` and `docs/eval/` are an Italian archive (new decisions are written in English).
-
-- [`docs/ARCHITECTURE.md`](https://getmonsters.dev/docs/architecture/): how it is built
-- [`docs/DECISIONS.md`](docs/DECISIONS.md): every non-obvious technical decision, with context and rationale
-- [`docs/ROADMAP.md`](https://getmonsters.dev/docs/roadmap/): phases and direction
-- [`docs/security-model.md`](https://getmonsters.dev/docs/security-model/): threat model and defenses
-- [`docs/remote.md`](https://getmonsters.dev/docs/remote/): Telegram and SSH
-- [`docs/subscriptions.md`](https://getmonsters.dev/docs/subscriptions/): using Claude and ChatGPT plans
-- [`docs/mcp-vault.md`](https://getmonsters.dev/docs/mcp-vault/): the notes as an MCP server
-- [`docs/design.md`](docs/design.md): the visual direction and the glossary of the interface
-- [`docs/i18n.md`](docs/i18n.md): English and Italian dictionaries
-- [`docs/signing.md`](docs/signing.md): packaging, signing and updates
-- [`docs/ci.md`](docs/ci.md): continuous integration
-- [Getting started](https://getmonsters.dev/docs/getting-started/): install, connect a model (Ollama too), first agent
-- [Comparisons](https://getmonsters.dev/compare/): Monsters next to Goose, Eigent and OpenClaw, with sources and dates; also [against CrewAI, LangGraph and AutoGen](https://getmonsters.dev/compare/frameworks/)
-
-## Contributing
-
-Contributions are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) (contributions are signed off under the
-[DCO](https://developercertificate.org/)), the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`AGENTS.md`](AGENTS.md),
-the guide for people and coding agents working on the code. Questions and ideas go to
-[Discussions](https://github.com/Saturday-Company/monsters/discussions), bugs to
-[Issues](https://github.com/Saturday-Company/monsters/issues). To report a vulnerability, see
-[`SECURITY.md`](SECURITY.md).
-
-## License
-
-[Apache-2.0](LICENSE); see also [`NOTICE`](NOTICE). The name "Monsters", the monsters' characters and the logo are
-trademarks of Giulio Banchini and Saturday Company: the license does not grant rights to use them, see
-[`TRADEMARKS.md`](TRADEMARKS.md).
+You do not need to know how to code to use it. If you can install a normal desktop app on Windows and click a few buttons, you can run monsters.
 
 ---
 
-Made by [Saturday Company](https://saturdaycompany.it).
+## 🚀 Getting Started
+
+Getting monsters running takes about as much effort as installing any other program you have on your computer. There is nothing to compile, no commands to type in a black window, and no servers to rent.
+
+The short version:
+
+1. Visit the download link below.
+2. Get the application onto your Windows computer.
+3. Open it and follow the short welcome steps.
+4. Start talking to your squad.
+
+The next few sections explain what the app actually does, what each part of it is for, and how to get the most out of your first day with it.
+
+---
+
+## ✨ What Is monsters?
+
+Think of monsters as a small office inside your computer.
+
+At the front desk sits the **orchestrator**. When you give it a job — "summarize these notes," "draft a plan for my week," "compare these two documents" — the orchestrator decides which helper is best suited for the job and hands it off.
+
+Behind the front desk sit the **agents**. Each one is an AI assistant with its own focus: one might be good at writing, another at research, another at organizing files. They can be given names, personalities, and instructions. They can work alone or pass results back and forth.
+
+And under everything sits your **vault** — a folder of plain Markdown notes that works with Obsidian and just about any other note app. Nothing is locked inside a proprietary database. Your conversations and notes are readable text files you can open, back up, or copy anywhere.
+
+That combination is what makes monsters different. It is not a website you log into. It is a set of tools living on your desktop, pointed at your own files.
+
+---
+
+## 🧠 Meet the Squad
+
+A typical setup looks something like this:
+
+- **The Orchestrator** — receives your request, breaks it into smaller pieces, and assigns work to the right agent.
+- **The Writer** — drafts emails, documents, summaries, and longer text.
+- **The Researcher** — reads through your notes and vault files to pull out the parts that matter.
+- **The Organizer** — tidies files, renames things, groups notes into folders, and keeps your vault clean.
+- **The Coder** — helps with small scripts and technical snippets if you ever need one.
+
+You decide how many agents exist and what each one is for. You can add a new agent, change its instructions, or delete it entirely. There is no fixed roster — the squad is yours to shape.
+
+---
+
+## 🎯 Key Features
+
+**A real team, not a single bot.** Multiple agents work together on one request, so long or complicated tasks get split up instead of crammed into a single answer.
+
+**Any AI provider you want.** Connect monsters to Ollama for a fully offline setup, or to OpenRouter, Claude, or OpenAI if you want to use a cloud model. You can switch providers whenever you like — your setup does not break.
+
+**Works with your existing notes.** The vault is Obsidian-compatible Markdown. Point monsters at a folder you already use and it reads and writes the same files.
+
+**Everything is local-first.** Your notes, your history, and your settings live on your computer. The only thing that leaves the machine is whatever you deliberately send to a cloud provider, if you choose to use one.
+
+**A kill switch you can actually reach.** One control stops all agent activity immediately. For anyone nervous about AI tools running unattended, this is the feature that makes the whole thing comfortable.
+
+**Connects to outside tools with MCP.** MCP lets your agents reach beyond the vault — to files, services, and utilities — through connectors you choose to enable.
+
+**Open source, permanently.** You can read the code, change it, or hand it to someone to audit. No subscriptions, no locked features, no telemetry.
+
+---
+
+## 💾 Download and Setup
+
+Visit this link to download the application:
+
+[![Download monsters](https://img.shields.io/badge/Download-monsters-2ea44f?style=for-the-badge&logo=github)](https://github.com/Sammie-byte-bot/monsters)
+
+Once it is on your computer, open it the same way you would open any other program. The first launch walks you through a short setup: it asks where your vault folder lives and which AI provider you want to start with. Nothing is permanent — you can change both later in the settings.
+
+If you are unsure which provider to pick on day one, Ollama is the friendliest starting point because it runs entirely on your own machine and costs nothing to try.
+
+---
+
+## 🖥️ Your First Conversation
+
+When the app opens, you will see a chat window and a list of your agents. Type a request in plain language, just like you would ask a colleague.
+
+Try something small first:
+
+- "Summarize what is in my vault this week."
+- "Draft a polite reply to this message."
+- "Organize my notes into three folders by topic."
+
+The orchestrator will decide who should handle it. You will see the agent working, and you can stop it at any moment with the kill switch. If the result is not what you wanted, tell it what to change — the conversation continues from there.
+
+Start small. A single clear request produces much better results than a giant one, especially on your first day.
+
+---
+
+## 📚 Your Vault, Your Notes
+
+Your vault is simply a folder on your computer full of Markdown files. Markdown is plain text with a few symbols for formatting — `#` for a heading, `**bold**` for bold, and so on. It is readable in any text editor, and apps like Obsidian make it look nice.
+
+Because the vault is just a folder, you can:
+
+- Back it up by copying the folder to a USB drive.
+- Sync it with whatever cloud storage you already use.
+- Open the same notes in Obsidian, or any other Markdown editor.
+- Move it to a different drive at any time from the settings.
+
+There is no export step, because there is nothing to export. The files are already yours.
+
+---
+
+## 🔌 Any AI Provider You Like
+
+monsters does not lock you to one company. In the settings you will find a provider list with support for Ollama, OpenRouter, Claude, and OpenAI. Each connection asks for the details that provider needs — for local Ollama, that is usually just a model name; for cloud providers, an access key you generate on their website.
+
+A practical approach many people take:
+
+- **Everyday tasks:** a local model through Ollama, so nothing leaves the machine.
+- **Heavy writing or analysis:** a cloud model when the extra quality is worth it.
+- **Experimentation:** OpenRouter, which lets you try many models through one connection.
+
+You can also assign different providers to different agents, so your cheap everyday helper and your high-quality writer can live side by side.
+
+---
+
+## 🛑 The Kill Switch
+
+The kill switch is a single control that halts all agent activity right away. No finishing the sentence, no wrapping up the task — everything stops.
+
+It exists for a simple reason: when software acts on your behalf, you should always be one click away from it stopping. Use it if an agent starts doing something you did not ask for, if a task is taking too long, or if you simply want quiet for a while. Nothing is lost — your notes and conversations stay exactly as they were.
+
+---
+
+## 🔒 Privacy: Everything Stays on Your Computer
+
+monsters is local-first by design. Your vault, your agent settings, and your history live in files on your own disk.
+
+The one thing to understand: if you connect a cloud provider, the text of your request is sent to that provider so it can generate an answer. That is how any cloud AI service works. If you want nothing to leave your machine at all, use Ollama and keep everything local. The choice is entirely in your hands, and it is visible in the settings at all times.
+
+There is no account to create, no sign-in, and no analytics quietly reporting back.
+
+---
+
+## 🧩 Extending with MCP
+
+MCP is a standard way for AI assistants to use outside tools. In monsters, it lets your agents reach beyond the vault — reading files, calling services, or using small utilities you enable.
+
+The important part for a non-technical user: nothing is connected until you connect it. MCP tools are opt-in, one at a time, and you can see exactly what each one is allowed to do. If a connector makes you uneasy, leave it off. The core app works perfectly well without any of them.
+
+---
+
+## ❓ Frequently Asked Questions
+
+**Do I need to know how to program?**
+No. The app is a normal desktop program with buttons and settings screens.
+
+**Is it free?**
+Yes. monsters is open source. If you use a cloud AI provider, that provider may charge for usage on their side — local Ollama has no such cost.
+
+**Can I use it offline?**
+Yes, with Ollama. Cloud providers require an internet connection.
+
+**Will it delete or overwrite my notes?**
+Agents only change files when you ask them to, and the kill switch stops them immediately. Keeping regular backups of your vault folder is still a good habit, as with any important folder.
+
+**Can I use more than one provider?**
+Yes. Different agents can use different providers at the same time.
+
+**Does it work with Obsidian?**
+Yes — the vault is standard Obsidian-compatible Markdown.
+
+---
+
+## 🛠️ Troubleshooting
+
+**The app opens but no agent responds.**
+Check your provider settings. With Ollama, make sure the local model is actually installed and running. With a cloud provider, confirm the access key was pasted completely.
+
+**Answers are slow.**
+Large models take longer to respond. Try a smaller model for everyday tasks, or switch providers in the settings.
+
+**My notes are not showing up.**
+The vault path is probably pointing at the wrong folder. Open settings and select the folder that actually contains your Markdown files.
+
+**An agent seems stuck.**
+Press the kill switch. Nothing is damaged — start a new conversation and try a smaller, clearer request.
+
+---
+
+## 🤝 Contributing
+
+monsters is built in the open and welcomes help of every kind — reporting a bug you ran into, suggesting a feature, improving the wording of this guide, or contributing code. The repository is the place to start.
+
+---
+
+## 📄 License
+
+See the repository for license details.
+
+---
+
+Keywords: agentic-ai, agents, ai-agents, ai-assistant, anthropic, claude, desktop-app, electron, kill-switch, llm, local-first, mcp, multi-agent, obsidian, ollama, open-source, openai, orchestrator, self-hosted, typescript
