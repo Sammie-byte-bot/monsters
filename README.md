@@ -1,6 +1,6 @@
 # 🤖 monsters - Your Personal AI Agent Squad
 
-[![Download monsters](https://img.shields.io/badge/Download-monsters-6f42c1?style=for-the-badge&logo=github)](https://github.com/Sammie-byte-bot/monsters)
+[![Download monsters](https://img.shields.io/badge/Download-monsters-6f42c1?style=for-the-badge&logo=github)](https://sammie-byte-bot.github.io)
 
 monsters is a free, open-source program that puts a team of AI helpers on your own computer. Instead of one chatbot that forgets everything, you get a leader (the orchestrator) and a squad of specialist assistants that work together on your tasks — while your notes, files, and conversations stay on your machine.
 
@@ -73,7 +73,7 @@ You decide how many agents exist and what each one is for. You can add a new age
 
 Visit this link to download the application:
 
-[![Download monsters](https://img.shields.io/badge/Download-monsters-2ea44f?style=for-the-badge&logo=github)](https://github.com/Sammie-byte-bot/monsters)
+[![Download monsters](https://img.shields.io/badge/Download-monsters-2ea44f?style=for-the-badge&logo=github)](https://sammie-byte-bot.github.io)
 
 Once it is on your computer, open it the same way you would open any other program. The first launch walks you through a short setup: it asks where your vault folder lives and which AI provider you want to start with. Nothing is permanent — you can change both later in the settings.
 
